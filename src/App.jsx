@@ -2437,24 +2437,17 @@ export default function App() {
               {PROJECTS.map((project, pIdx) => (
                 <Reveal key={project.id} delay={pIdx * 90}>
                   <article className="h-full group rounded-2xl glass-panel hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
-                  {/* Stylized Dark/Gold Visual Preview Banner */}
-                  <div className="relative h-44 bg-gradient-to-br from-[#1D160F] via-[#120F0B] to-[#0A0806] p-5 border-b border-[rgba(255,232,194,0.09)] flex flex-col justify-between overflow-hidden">
-                    <div className="flex items-center justify-between relative z-10">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#6E665C]/60" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#6E665C]/60" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623]" />
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[#F5A623]/15 text-[#F5A623] border border-[#F5A623]/30">
-                        {project.category}
-                      </span>
-                    </div>
-                    <div className="relative z-10 space-y-2">
-                      <div className="h-2 w-3/5 rounded bg-[#F5A623]/30" />
-                      <div className="h-2 w-2/5 rounded bg-white/10" />
-                      <div className="h-2 w-4/5 rounded bg-white/5" />
-                    </div>
-                    <Sparkles className="absolute -bottom-4 -right-4 w-24 h-24 text-[#F5A623]/10 pointer-events-none" />
+                  
+                  {/* Gemini 3D Animated Project Preview */}
+<div className="relative h-44 overflow-hidden border-b border-[rgba(255,232,194,0.09)]">
+  <Project3DCanvas projectId={project.id} />
+
+  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806]/70 via-transparent to-transparent pointer-events-none" />
+
+  <span className="absolute top-3.5 right-3.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[#0A0806]/85 text-[#F5A623] border border-[#F5A623]/35 backdrop-blur-sm">
+    {project.category}
+  </span>
+</div>
                   </div>
 
                   <div className="p-6 flex-1 flex flex-col justify-between gap-5">
