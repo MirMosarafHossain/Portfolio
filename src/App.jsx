@@ -1615,8 +1615,8 @@ const handlePhotoUpload = (e) => {
                       )}
 
                       
-                        <Upload className="w-5 h-5" />
-                   <span>onClick={() => fileInputRef.current?.click()}</span>
+                       
+                   
                       
                     </div>
                   </div>
