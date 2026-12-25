@@ -1568,14 +1568,6 @@ const handlePhotoUpload = (e) => {
               {PROFILE.monogram}
               <span className="text-[#F5A623]">.</span>
             </div>
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="px-3.5 h-9 rounded-full border border-[#F5A623]/30 bg-[#1A1510]/85 backdrop-blur-md flex items-center gap-2 text-[11px] font-mono text-[#F5A623] hover:bg-[#F5A623]/15 hover:border-[#F5A623] transition-all cursor-pointer"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span>onClick={() => fileInputRef.current?.click()}</span>
-            </button>
           </div>
 
           {/* Center 2-Column Composition */}
@@ -1623,11 +1615,7 @@ const handlePhotoUpload = (e) => {
                         </div>
                       )}
 
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-xs font-mono text-[#FFB84D] cursor-pointer"
-                      >
+                      
                         <Upload className="w-5 h-5" />
                         <span>onClick={() => fileInputRef.current?.click()}</span>
                       </button>
