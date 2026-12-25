@@ -1316,21 +1316,23 @@ export default function App() {
   }, [entered]);
 
   // Photo Upload Handler
-  const handlePhotoUpload = (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const dataUrl = ev.target.result;
-      setPhotoSrc(dataUrl);
-      setPhotoError(false);
-      try {
-        localStorage.setItem('mmh_portfolio_photo_webp', dataUrl);
-      } catch {
-        // ignore quota errors
-      }
-      triggerToast('Photo updated & synced across Intro and About!');
-    };
+const handlePhotoUpload = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const dataUrl = ev.target.result;
+    setPhotoSrc(dataUrl);
+    setPhotoError(false);
+    try {
+      localStorage.setItem('mmh_portfolio_photo_webp', dataUrl);
+    } catch {
+      // ignore quota errors
+    }
+    triggerToast('Photo updated & synced across Intro and About!');
+  };
+  reader.readAsDataURL(file);
+};
     reader.readAsDataURL(file);
   };
 
