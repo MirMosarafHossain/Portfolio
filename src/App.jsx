@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Project3DCanvas } from './Project3DCanvas';
 import {
   ArrowRight,
   ArrowUp,
