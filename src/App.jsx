@@ -1536,13 +1536,13 @@ const handlePhotoUpload = (e) => {
       <CursorHalo />
 
       {/* Hidden File Input for Synced Local Photo Upload */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        onChange={handlePhotoUpload}
-        className="hidden"
-      />
+<input
+  ref={fileInputRef}
+  type="file"
+  accept="image/*"
+  onChange={handlePhotoUpload}
+  className="hidden"
+/>
 
       {/* ==================================================================== */}
       {/* STAGE 1 — FULL-SCREEN INTERACTIVE INTRO (01 / 02)                    */}
