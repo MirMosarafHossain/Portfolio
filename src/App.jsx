@@ -1333,8 +1333,7 @@ const handlePhotoUpload = (e) => {
   };
   reader.readAsDataURL(file);
 };
-    reader.readAsDataURL(file);
-  };
+
 
   // Filtered Certificates
   const filteredCertificates = useMemo(() => {
@@ -1617,7 +1616,7 @@ const handlePhotoUpload = (e) => {
 
                       
                         <Upload className="w-5 h-5" />
-                        <span>onClick={() => fileInputRef.current?.click()}</span>
+                   <span>onClick={() => fileInputRef.current?.click()}</span>
                       
                     </div>
                   </div>
