@@ -1790,9 +1790,7 @@ const handlePhotoUpload = (e) => {
                 </button>
               </div>
               <div className="flex items-center gap-2.5">
-                <
-                  onClick={() => fileInputRef.current?.click()}
-                </button>
+                
                 <a
                   href="#contact"
                   className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-[#F5A623] text-[#0A0806] hover:bg-[#FFB84D] transition-colors"
