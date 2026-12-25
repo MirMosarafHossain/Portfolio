@@ -1618,7 +1618,7 @@ const handlePhotoUpload = (e) => {
                       
                         <Upload className="w-5 h-5" />
                         <span>onClick={() => fileInputRef.current?.click()}</span>
-                      </button>
+                      
                     </div>
                   </div>
                 </div>
@@ -1790,11 +1790,7 @@ const handlePhotoUpload = (e) => {
                 </button>
               </div>
               <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="px-3 py-1.5 rounded-full text-[11px] font-mono border border-[#F5A623]/25 bg-[#1A1510] text-[#F5A623] hover:bg-[#F5A623]/15 transition-all cursor-pointer"
-                >
+                <
                   onClick={() => fileInputRef.current?.click()}
                 </button>
                 <a
