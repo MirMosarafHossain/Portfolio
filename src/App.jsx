@@ -2448,9 +2448,8 @@ export default function App() {
     {project.category}
   </span>
 </div>
-                  </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+<div className="p-6 flex-1 flex flex-col justify-between gap-5">
                     <div className="space-y-2">
                       <h3 className="text-xl font-display font-bold text-[#F7F4EF] group-hover:text-[#F5A623] transition-colors">
                         {project.title}
