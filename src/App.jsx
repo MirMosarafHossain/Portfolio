@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import emailjs from '@emailjs/browser';
 import { Project3DCanvas } from './Project3DCanvas';
 import {
   ArrowRight,
@@ -45,7 +46,7 @@ const PROFILE = {
   credly: 'https://www.credly.com/users/emon-islam.154fb483',
   defaultPhoto: `${import.meta.env.BASE_URL}Photograph.webp`,
   fallbackPhoto: `${import.meta.env.BASE_URL}Photograph.webp`,
-  objective: 'Actively seeking internship opportunities, full-time jobs, and part-time jobs.',
+  objective: 'Turning ideas into interactive digital experiences with modern technologies., full-time jobs, and part-time jobs.',
   rotatingRoles: [
     'Software & AI Developer',
     'Python & C# Developer',
@@ -1361,11 +1362,34 @@ const handlePhotoUpload = (e) => {
   }, [skillTab]);
 
   // Contact Form Submit
-  const handleContactSubmit = (e) => {
-    e.preventDefault();
-    window.location.href = mailtoHref;
-    triggerToast('Opening your mail app. Please send the message there.');
-  };
+  const handleContactSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    await emailjs.send(
+      'service_17bsx3o',
+      'template_8145er9',
+      {
+        name: formState.name,
+        email: formState.email,
+        title: formState.subject,
+        message: formState.message,
+      },
+      'SImO6a9_nXgPxgF5A'
+    );
+
+    triggerToast('Message sent successfully!');
+    setFormState({
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    });
+  } catch (error) {
+    console.error('EmailJS error:', error);
+    triggerToast('Message failed. Please try again.');
+  }
+};
 
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
     formState.subject || 'Portfolio Inquiry'
@@ -1785,10 +1809,9 @@ const handlePhotoUpload = (e) => {
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-[#F5A623]/25 bg-[#1A1510] text-[#A39A8E] hover:text-[#F5A623] hover:border-[#F5A623] transition-all cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Intro</span>
-                </button>
-              </div>
-              <div className="flex items-center gap-2.5">
+                 <span>Intro</span>
+                    </button>
+                
                 
                 <a
                   href="#contact"
@@ -2235,6 +2258,7 @@ const handlePhotoUpload = (e) => {
                     key={`${cert.title}-${idx}`}
                     className="p-4 rounded-xl bg-[#120F0B] border border-[rgba(255,232,194,0.09)] hover:border-[#F5A623]/40 transition-all flex flex-col justify-between gap-3"
                   >
+                    
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
                         <span className="text-[#F5A623] truncate">{cert.issuer}</span>
@@ -2639,14 +2663,14 @@ const handlePhotoUpload = (e) => {
                       EMAIL ADDRESS
                     </label>
                     <input
-                      id="c-email"
-                      type="email"
-                      required
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      placeholder="you@company.com"
-                      className="w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border border-[rgba(255,232,194,0.12)] text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none focus:border-[#F5A623] transition-colors"
-                    />
+  id="c-email"
+  type="email"
+  required
+  value={formState.email}
+  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+  placeholder="Your email address"
+  className="w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border border-[rgba(255,232,194,0.12)] text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none focus:border-[#F5A623] transition-colors"
+/>
                   </div>
                 </div>
                 <div>
