@@ -1574,7 +1574,7 @@ const handlePhotoUpload = (e) => {
               className="px-3.5 h-9 rounded-full border border-[#F5A623]/30 bg-[#1A1510]/85 backdrop-blur-md flex items-center gap-2 text-[11px] font-mono text-[#F5A623] hover:bg-[#F5A623]/15 hover:border-[#F5A623] transition-all cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Upload Photo</span>
+              <span>onClick={() => fileInputRef.current?.click()}</span>
             </button>
           </div>
 
@@ -1629,7 +1629,7 @@ const handlePhotoUpload = (e) => {
                         className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-xs font-mono text-[#FFB84D] cursor-pointer"
                       >
                         <Upload className="w-5 h-5" />
-                        <span>Upload Photo</span>
+                        <span>onClick={() => fileInputRef.current?.click()}</span>
                       </button>
                     </div>
                   </div>
@@ -1807,7 +1807,7 @@ const handlePhotoUpload = (e) => {
                   onClick={() => fileInputRef.current?.click()}
                   className="px-3 py-1.5 rounded-full text-[11px] font-mono border border-[#F5A623]/25 bg-[#1A1510] text-[#F5A623] hover:bg-[#F5A623]/15 transition-all cursor-pointer"
                 >
-                  Upload Photo
+                  onClick={() => fileInputRef.current?.click()}
                 </button>
                 <a
                   href="#contact"
@@ -1985,14 +1985,6 @@ const handlePhotoUpload = (e) => {
                             <span className="text-xs font-mono text-[#A39A8E] mt-2">Mir Mosaraf</span>
                           </div>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-xs font-mono text-[#FFB84D] cursor-pointer"
-                        >
-                          <Upload className="w-5 h-5" />
-                          <span>Change Photo</span>
-                        </button>
                       </div>
 
                       <div className="text-center pt-1">
