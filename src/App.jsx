@@ -1217,6 +1217,9 @@ export default function App() {
   const [showYuvaModal, setShowYuvaModal] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
+  const [emailError, setEmailError] = useState('');
+ const [formError, setFormError] = useState('');
+ const [isSending, setIsSending] = useState(false);
   const [toast, setToast] = useState('');
   const toastTimerRef = useRef(null);
 
