@@ -2693,8 +2693,10 @@ const handlePhotoUpload = (e) => {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left: Interactive Contact Form */}
+              {/* Left: Interactive Contact Form */}
               <form
                 onSubmit={handleContactSubmit}
+                noValidate
                 className="lg:col-span-7 p-6 sm:p-8 rounded-2xl glass-panel space-y-5"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2710,7 +2712,10 @@ const handlePhotoUpload = (e) => {
                       type="text"
                       required
                       value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                      onChange={(e) => {
+                        setFormState({ ...formState, name: e.target.value });
+                        if (formError) setFormError('');
+                      }}
                       placeholder="Your full name"
                       className="w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border border-[rgba(255,232,194,0.12)] text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none focus:border-[#F5A623] transition-colors"
                     />
@@ -2723,14 +2728,30 @@ const handlePhotoUpload = (e) => {
                       EMAIL ADDRESS
                     </label>
                     <input
-  id="c-email"
-  type="email"
-  required
-  value={formState.email}
-  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-  placeholder="Your email address"
-  className="w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border border-[rgba(255,232,194,0.12)] text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none focus:border-[#F5A623] transition-colors"
-/>
+                      id="c-email"
+                      type="email"
+                      required
+                      value={formState.email}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setFormState({ ...formState, email: val });
+                        if (emailError && isValidEmail(val)) {
+                          setEmailError('');
+                        }
+                        if (formError) setFormError('');
+                      }}
+                      placeholder="Your email address"
+                      className={`w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border ${
+                        emailError
+                          ? 'border-red-500 focus:border-red-500'
+                          : 'border-[rgba(255,232,194,0.12)] focus:border-[#F5A623]'
+                      } text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none transition-colors`}
+                    />
+                    {emailError && (
+                      <p className="mt-1.5 text-xs text-red-400 font-medium">
+                        {emailError}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -2745,7 +2766,10 @@ const handlePhotoUpload = (e) => {
                     type="text"
                     required
                     value={formState.subject}
-                    onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
+                    onChange={(e) => {
+                      setFormState({ ...formState, subject: e.target.value });
+                      if (formError) setFormError('');
+                    }}
                     placeholder="Internship, full-time, or part-time opportunity..."
                     className="w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border border-[rgba(255,232,194,0.12)] text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none focus:border-[#F5A623] transition-colors"
                   />
@@ -2762,26 +2786,32 @@ const handlePhotoUpload = (e) => {
                     rows={4}
                     required
                     value={formState.message}
-                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                    onChange={(e) => {
+                      setFormState({ ...formState, message: e.target.value });
+                      if (formError) setFormError('');
+                    }}
                     placeholder="Tell me about the role, project scope, or how we can work together..."
                     className="w-full px-4 py-3 rounded-xl text-sm bg-[#1A1510] border border-[rgba(255,232,194,0.12)] text-[#F7F4EF] placeholder-[#6E665C] focus:outline-none focus:border-[#F5A623] transition-colors resize-none"
                   />
                 </div>
+                {formError && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-red-950/40 border border-red-500/40 text-red-400 text-xs sm:text-sm leading-relaxed"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                    <span>{formError}</span>
+                  </div>
+                )}
                 <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     type="submit"
-                    className="flex-1 py-3.5 rounded-full bg-[#F5A623] hover:bg-[#FFB84D] text-[#0A0806] font-bold text-sm flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(245,166,35,0.28)] transition-all cursor-pointer"
+                    disabled={isSending}
+                    className="w-full py-3.5 rounded-full bg-[#F5A623] hover:bg-[#FFB84D] disabled:opacity-60 disabled:cursor-not-allowed text-[#0A0806] font-bold text-sm flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(245,166,35,0.28)] transition-all cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Message</span>
+                    <span>{isSending ? 'Sending...' : 'Send Message'}</span>
                   </button>
-                  <a
-                    href={mailtoHref}
-                    className="px-5 py-3.5 rounded-full border border-[#F5A623]/30 bg-[#1A1510] hover:border-[#F5A623] text-xs font-mono text-[#F5A623] flex items-center justify-center gap-2 transition-all"
-                  >
-                    <span>Open Mail App</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
                 </div>
               </form>
 
