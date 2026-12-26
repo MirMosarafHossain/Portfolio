@@ -1366,42 +1366,98 @@ const handlePhotoUpload = (e) => {
   }, [skillTab]);
 
   // Contact Form Submit
+// 1. Universal Email Format Validator (Gmail, Yahoo, Outlook, Hotmail, Custom Domains)
+  const isValidEmail = (email) => {
+    const trimmed = email.trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+  };
+
+  // 2. Detect Random / Gibberish Keyboard-Mash Text (e.g., "jdjbecbwcbfkw")
+  const looksLikeGibberish = (text) => {
+    const cleaned = text.trim();
+    if (!cleaned) return false;
+    return /[bcdfghjklmnpqrstvwxyz]{6,}/i.test(cleaned) || /(.)\1{4,}/.test(cleaned);
+  };
+
+  // 3. Updated Contact Form Submit (Direct EmailJS — No Mail App)
   const handleContactSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    await emailjs.send(
-      'service_17bsx3o',
-      'template_8145er9',
-      {
-        name: formState.name,
-        email: formState.email,
-        title: formState.subject,
-        message: formState.message,
-      },
-      'SImO6a9_nXgPxgF5A'
-    );
+    const trimmedName = formState.name.trim();
+    const trimmedEmail = formState.email.trim();
+    const trimmedSubject = formState.subject.trim();
+    const trimmedMessage = formState.message.trim();
 
-    triggerToast('Message sent successfully!');
-    setFormState({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    });
-  } catch (error) {
-    console.error('EmailJS error:', error);
-    triggerToast('Message failed. Please try again.');
-  }
-};
+    setEmailError('');
+    setFormError('');
 
-  const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    formState.subject || 'Portfolio Inquiry'
-  )}&body=${encodeURIComponent(
-    formState.message
-      ? `Hi Mir Mosaraf,\n\n${formState.message}\n\n— ${formState.name || 'Visitor'}\nEmail: ${formState.email}`
-      : 'Hi Mir Mosaraf,'
-  )}`;
+    // Check for empty fields
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      setFormError('Please fill in all required fields before sending your message.');
+      return;
+    }
+
+    // Check email format
+    if (!isValidEmail(trimmedEmail)) {
+      setEmailError('Please enter a valid email address.');
+      setFormError('Please enter a valid email address (for example: name@domain.com).');
+      return;
+    }
+
+    // Block random/gibberish text
+    const emailLocalPart = trimmedEmail.split('@')[0];
+    if (
+      trimmedName.length < 2 ||
+      looksLikeGibberish(trimmedName) ||
+      looksLikeGibberish(emailLocalPart) ||
+      looksLikeGibberish(trimmedSubject) ||
+      looksLikeGibberish(trimmedMessage)
+    ) {
+      setFormError(
+        'Please enter a valid name, email, subject, and meaningful message. Random or gibberish text cannot be sent.'
+      );
+      return;
+    }
+
+    // Minimum message length check
+    if (trimmedMessage.length < 10) {
+      setFormError('Your message is too short. Please write at least 10 characters.');
+      return;
+    }
+
+    setIsSending(true);
+
+    try {
+      await emailjs.send(
+        'service_17bsx3o',
+        'template_8145er9',
+        {
+          name: trimmedName,
+          email: trimmedEmail,
+          title: trimmedSubject,
+          message: trimmedMessage,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'SImO6a9_nXgPxgF5A'
+      );
+
+      setFormError('');
+      triggerToast('Message sent successfully!');
+      setFormState({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+      });
+    } catch (error) {
+      console.error('EmailJS error:', error);
+      setFormError(
+        'Unable to send email right now. Please verify your email details or contact directly via email.'
+      );
+      triggerToast('Message failed. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#0A0806] text-[#F7F4EF] font-sans selection:bg-[#F5A623]/30 selection:text-[#FFB84D]">
