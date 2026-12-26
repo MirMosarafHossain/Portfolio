@@ -1380,7 +1380,7 @@ const handlePhotoUpload = (e) => {
   };
 
   // 3. Updated Contact Form Submit (Direct EmailJS — No Mail App)
-  const handleContactSubmit = async (e) => {
+ const handleContactSubmit = async (e) => {
     e.preventDefault();
 
     const trimmedName = formState.name.trim();
@@ -1391,20 +1391,17 @@ const handlePhotoUpload = (e) => {
     setEmailError('');
     setFormError('');
 
-    // Check for empty fields
     if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
       setFormError('Please fill in all required fields before sending your message.');
       return;
     }
 
-    // Check email format
     if (!isValidEmail(trimmedEmail)) {
       setEmailError('Please enter a valid email address.');
       setFormError('Please enter a valid email address (for example: name@domain.com).');
       return;
     }
 
-    // Block random/gibberish text
     const emailLocalPart = trimmedEmail.split('@')[0];
     if (
       trimmedName.length < 2 ||
@@ -1419,7 +1416,6 @@ const handlePhotoUpload = (e) => {
       return;
     }
 
-    // Minimum message length check
     if (trimmedMessage.length < 10) {
       setFormError('Your message is too short. Please write at least 10 characters.');
       return;
@@ -1428,30 +1424,29 @@ const handlePhotoUpload = (e) => {
     setIsSending(true);
 
     try {
-      await emailjs.send(
-        'service_17bsx3o',
-        'template_8145er9',
-        {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
-          title: trimmedSubject,
-          message: trimmedMessage,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'SImO6a9_nXgPxgF5A'
-      );
+          subject: trimmedSubject,
+          message: trimmedMessage
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data?.error || 'SMTP send failed');
+      }
 
       setFormError('');
       triggerToast('Message sent successfully!');
-      setFormState({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-      });
+      setFormState({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Contact API error:', error);
       setFormError(
-        'Unable to send email right now. Please verify your email details or contact directly via email.'
+        'Unable to send email through the mail server right now. Please verify SMTP credentials or contact directly via email.'
       );
       triggerToast('Message failed. Please try again.');
     } finally {
