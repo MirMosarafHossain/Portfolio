@@ -31,6 +31,7 @@ import {
   Cpu,
   Layers
 } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 
 // ============================================================================
 // VERIFIED PORTFOLIO DATA — MIR MOSARAF HOSSAIN
