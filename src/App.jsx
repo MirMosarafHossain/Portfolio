@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
 import emailjs from '@emailjs/browser';
 import { Project3DCanvas } from './Project3DCanvas';
 import {
@@ -98,7 +98,21 @@ const FLIP_INTERESTS = [
 ];
 
 const PROJECTS = [
-  {
+    {
+    id: 'handsign-ai',
+    category: 'COMPUTER VISION / AI WEB APP',
+    title: 'HandSign AI — ASL Recognition System',
+    desc: 'A real-time American Sign Language (ASL A–Z) recognition system built with MediaPipe Hands, featuring dual-hand landmark tracking, motion-threshold detection, smart sentence formatting, offline text-to-speech (TTS), and a 24x24 confusion matrix error analyzer.',
+    tags: ['MediaPipe Hands', 'JavaScript', 'Tailwind CSS', 'Python', 'HTML5'],
+    highlights: [
+      'Real-time dual-hand landmark tracking with 0.01 motion threshold detection.',
+      'Smart sentence manager with auto-formatting and offline text-to-speech (TTS).',
+      'Built-in 24x24 confusion matrix CSV uploader for class-wise error analysis.'
+    ],
+    github: 'https://github.com/MirMosarafHossain/HandSign-AI-ASL-Recognition-System',
+    live: 'https://hand-sign-ai-asl-recognition-system.vercel.app'
+  },
+{
     id: 'credid',
     category: 'FULL-STACK / WEB APP',
     title: 'CredID — Smart Digital Career ID',
