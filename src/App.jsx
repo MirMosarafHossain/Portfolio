@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import emailjs from '@emailjs/browser';
 import { Project3DCanvas } from './Project3DCanvas';
 import {
@@ -98,29 +98,7 @@ const FLIP_INTERESTS = [
 ];
 
 const PROJECTS = [
-    {
-    id: 'handsign-ai',
-    category: 'COMPUTER VISION / AI WEB APP',
-    title: 'HandSign AI — ASL Recognition System',
-    desc: 'A real-time American Sign Language (ASL A–Z) recognition system built with MediaPipe Hands, featuring dual-hand landmark tracking, motion-threshold detection, smart sentence formatting, offline text-to-speech (TTS), and a 24x24 confusion matrix error analyzer.',
-    tags: ['MediaPipe Hands', 'JavaScript', 'Tailwind CSS', 'Python', 'HTML5'],
-    highlights: [
-      'Real-time dual-hand landmark tracking with 0.01 motion threshold detection.',
-      'Smart sentence manager with auto-formatting and offline text-to-speech (TTS).',
-      'Built-in 24x24 confusion matrix CSV uploader for class-wise error analysis.'
-    ],
-    github: 'https://github.com/MirMosarafHossain/HandSign-AI-ASL-Recognition-System',
-    live: 'https://hand-sign-ai-asl-recognition-system.vercel.app'
-  },
   {
-    id: 'phishguard-ai',
-    title: 'PhishGuard AI — Multi-Language Phishing & QR Scanner',
-    description: 'Multi-language phishing & QR scanner.',
-    github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
-    live: 'https://phishguard-ai-gilt.vercel.app/',
-    badge: 'PG',
-  },
-{
     id: 'credid',
     category: 'FULL-STACK / WEB APP',
     title: 'CredID — Smart Digital Career ID',
@@ -2567,28 +2545,15 @@ const handlePhotoUpload = (e) => {
                         >
                           View Details →
                         </button>
-                                                <div className="flex items-center gap-2">
-                          {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#F5A623]/40 bg-[#F5A623]/10 hover:bg-[#F5A623]/20 text-[#F5A623] transition-all"
-                            >
-                              <span>Live Demo</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5A623] hover:bg-[#FFB84D] text-[#0A0806] transition-all"
-                          >
-                            <span>View on GitHub</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5A623] hover:bg-[#FFB84D] text-[#0A0806] transition-all"
+                        >
+                          <span>View on GitHub</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -3333,4 +3298,3 @@ const handlePhotoUpload = (e) => {
     </div>
   );
 }
-
