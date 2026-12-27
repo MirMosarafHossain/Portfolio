@@ -34,7 +34,17 @@ export const PROJECTS_VISUAL_CONFIG = [
     image: '/projects/eda-visualization.webp'
   },
   {
-    id: 'student-mgmt',
+    id: 'phishguard-ai',
+    category: 'CYBERSECURITY / WEB APP',
+    title: 'PhishGuard AI — Phishing & QR Scam Detector',
+    image: '/projects/phishguard-ai.webp'
+  },
+  {    id: 'handsign-ai',
+    category: 'COMPUTER VISION / AI WEB APP',
+    title: 'HandSign AI — ASL Recognition System',
+    image: '/projects/handsign-ai.webp'
+  },
+  {    id: 'student-mgmt',
     category: 'SOFTWARE ENGINEERING',
     title: 'Student Management System',
     image: '/projects/student-management.webp'
@@ -446,6 +456,323 @@ export function Project3DCanvas({ projectId }) {
         }
         ctx.stroke();
         ctx.shadowBlur = 0;
+      } else if (projectId === 'phishguard-ai') {
+        // PHISHGUARD AI - CYBERSECURITY VISUAL
+        const bg = ctx.createRadialGradient(480, 270, 20, 480, 270, 650);
+        bg.addColorStop(0, '#14232A');
+        bg.addColorStop(0.55, '#0B1219');
+        bg.addColorStop(1, '#05080D');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const pulse = 0.5 + Math.sin(time * 2.2) * 0.5;
+
+        // Cyber grid
+        ctx.strokeStyle = 'rgba(56,189,248,0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 48) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y <= H; y += 48) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Floating particles
+        for (let i = 0; i < 24; i++) {
+          const x = (i * 137 + time * (12 + i % 4)) % W;
+          const y = (i * 83) % H;
+          ctx.fillStyle = `rgba(34,211,238,${0.2 + pulse * 0.3})`;
+          ctx.beginPath(); ctx.arc(x, y, 2 + (i % 2), 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Central glowing shield
+        ctx.save();
+        ctx.translate(480, 263 + Math.sin(time * 1.5) * 7);
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 25 + pulse * 12;
+        const shield = ctx.createLinearGradient(-80, -100, 80, 110);
+        shield.addColorStop(0, '#164E63');
+        shield.addColorStop(0.5, '#0E7490');
+        shield.addColorStop(1, '#102B3A');
+        ctx.fillStyle = shield;
+        ctx.strokeStyle = '#67E8F9';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, -110); ctx.lineTo(85, -75); ctx.lineTo(75, 25);
+        ctx.quadraticCurveTo(55, 85, 0, 115);
+        ctx.quadraticCurveTo(-55, 85, -75, 25);
+        ctx.lineTo(-85, -75); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.shadowBlur = 15;
+        ctx.strokeStyle = '#A7F3D0';
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-30, 0); ctx.lineTo(-8, 25); ctx.lineTo(38, -28);
+        ctx.stroke();
+        ctx.restore();
+
+        // Suspicious message panel
+        ctx.save();
+        ctx.translate(185, 260 + Math.sin(time * 1.2) * 5);
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.strokeStyle = 'rgba(248,113,113,0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-112, -112, 224, 224, 15);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FCA5A5';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('SUSPICIOUS MESSAGE', -91, -80);
+        ctx.fillStyle = 'rgba(248,113,113,0.16)';
+        ctx.beginPath(); ctx.roundRect(-91, -62, 182, 48, 8); ctx.fill();
+        ctx.fillStyle = '#FECACA';
+        ctx.font = '12px Arial';
+        ctx.fillText('Urgent account alert!', -78, -42);
+        ctx.fillText('Verify your account now.', -78, -25);
+        ctx.fillStyle = '#F87171';
+        ctx.beginPath(); ctx.arc(-78, 12, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillText('Suspicious URL detected', -64, 16);
+        ctx.fillStyle = 'rgba(248,113,113,0.15)';
+        ctx.beginPath(); ctx.roundRect(-90, 38, 180, 32, 7); ctx.fill();
+        ctx.fillStyle = '#FCA5A5';
+        ctx.font = 'bold 12px Arial';
+        ctx.fillText('HIGH RISK INDICATOR', -75, 59);
+        ctx.restore();
+
+        // QR scanner panel
+        ctx.save();
+        ctx.translate(775, 260 + Math.sin(time * 1.4 + 1) * 5);
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.strokeStyle = 'rgba(34,211,238,0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-104, -112, 208, 224, 15);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#67E8F9';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('QR SCANNER', -75, -82);
+
+        const qrSize = 9;
+        for (let row = 0; row < 13; row++) {
+          for (let col = 0; col < 13; col++) {
+            const finder = (row < 3 && col < 3) ||
+              (row < 3 && col > 9) || (row > 9 && col < 3);
+            if (finder || ((row * 7 + col * 11) % 5 < 2)) {
+              ctx.fillStyle = finder ? '#67E8F9' : '#A5F3FC';
+              ctx.fillRect(-72 + col * qrSize, -61 + row * qrSize, 6, 6);
+            }
+          }
+        }
+
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = 'rgba(34,211,238,0.8)';
+        ctx.fillRect(-78, -61 + ((time * 45) % 112), 130, 2);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#A5F3FC';
+        ctx.font = '12px Arial';
+        ctx.fillText('LOCAL QR ANALYSIS', -75, 83);
+        ctx.restore();
+
+        // Scanning connection beams
+        ctx.save();
+        ctx.strokeStyle = `rgba(34,211,238,${0.35 + pulse * 0.45})`;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(300, 260); ctx.lineTo(390, 260 + Math.sin(time * 2) * 8);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(560, 260); ctx.lineTo(670, 260 + Math.cos(time * 2) * 8);
+        ctx.stroke();
+        ctx.restore();
+
+        // Scan status bar
+        ctx.fillStyle = 'rgba(8,20,29,0.9)';
+        ctx.strokeStyle = 'rgba(34,211,238,0.5)';
+        ctx.beginPath(); ctx.roundRect(285, 455, 390, 42, 12);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath(); ctx.arc(310, 476, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#CFFAFE';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('SECURITY SCAN ACTIVE', 327, 481);
+      } else if (projectId === 'handsign-ai') {
+        // HANDSIGN AI - ASL COMPUTER VISION VISUAL
+        const bg = ctx.createRadialGradient(480, 260, 20, 480, 270, 650);
+        bg.addColorStop(0, '#172B32');
+        bg.addColorStop(0.55, '#0B131B');
+        bg.addColorStop(1, '#05080D');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const pulse = 0.5 + Math.sin(time * 2) * 0.5;
+
+        // Digital grid
+        ctx.strokeStyle = 'rgba(56,189,248,0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 48) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y < H; y += 48) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Recognition panel
+        ctx.fillStyle = 'rgba(15,23,42,0.9)';
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(55, 85, 235, 345, 18);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#7DD3FC';
+        ctx.font = 'bold 16px Arial';
+        ctx.fillText('LIVE RECOGNITION', 78, 120);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '13px Arial';
+        ctx.fillText('ASL ALPHABET DETECTION', 78, 151);
+
+        ctx.fillStyle = 'rgba(56,189,248,0.13)';
+        ctx.beginPath();
+        ctx.roundRect(78, 175, 188, 125, 12);
+        ctx.fill();
+
+        ctx.fillStyle = '#F5A623';
+        ctx.font = 'bold 76px Arial';
+        ctx.fillText('A–Z', 111, 258);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '12px Arial';
+        ctx.fillText('21 HAND LANDMARKS', 80, 340);
+        ctx.fillText('REAL-TIME TRACKING', 80, 370);
+
+        // Central stylized 3D hand
+        ctx.save();
+        ctx.translate(480, 270 + Math.sin(time * 1.4) * 5);
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 22;
+
+        ctx.fillStyle = 'rgba(14,116,144,0.45)';
+        ctx.strokeStyle = '#67E8F9';
+        ctx.lineWidth = 3;
+
+        // Palm
+        ctx.beginPath();
+        ctx.roundRect(-58, -22, 116, 125, 32);
+        ctx.fill(); ctx.stroke();
+
+        // Fingers
+        const fingers = [
+          { x: -47, y: -105, w: 25, h: 100 },
+          { x: -16, y: -145, w: 25, h: 135 },
+          { x: 15, y: -137, w: 25, h: 127 },
+          { x: 46, y: -102, w: 25, h: 92 }
+        ];
+
+        fingers.forEach((f) => {
+          ctx.beginPath();
+          ctx.roundRect(f.x, f.y, f.w, f.h, 13);
+          ctx.fill(); ctx.stroke();
+        });
+
+        // Thumb
+        ctx.save();
+        ctx.translate(-53, 12);
+        ctx.rotate(-0.72);
+        ctx.beginPath();
+        ctx.roundRect(-14, -5, 29, 85, 14);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // Wrist
+        ctx.fillStyle = 'rgba(14,116,144,0.35)';
+        ctx.beginPath();
+        ctx.roundRect(-36, 88, 72, 65, 15);
+        ctx.fill(); ctx.stroke();
+
+        // Landmark skeleton
+        const joints = [
+          [-35, 8], [-35, -35], [-35, -75], [-35, -105],
+          [-5, -5], [-5, -55], [-5, -105], [-5, -145],
+          [27, -5], [27, -55], [27, -100], [27, -137],
+          [58, 5], [58, -40], [58, -75], [58, -102],
+          [-55, 25], [-75, 0], [-92, -18], [-105, -35],
+          [0, 85]
+        ];
+
+        ctx.strokeStyle = 'rgba(103,232,249,0.65)';
+        ctx.lineWidth = 2;
+        const links = [
+          [0,1],[1,2],[2,3],[4,5],[5,6],[6,7],
+          [8,9],[9,10],[10,11],[12,13],[13,14],[14,15],
+          [16,17],[17,18],[18,19],[0,4],[4,8],[8,12],[0,20],[12,20]
+        ];
+
+        links.forEach(([a,b]) => {
+          ctx.beginPath();
+          ctx.moveTo(joints[a][0], joints[a][1]);
+          ctx.lineTo(joints[b][0], joints[b][1]);
+          ctx.stroke();
+        });
+
+        joints.forEach(([x,y], i) => {
+          ctx.fillStyle = i % 3 === 0 ? '#F5A623' : '#A5F3FC';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(x, y, 4 + pulse * 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+
+        // Sentence output panel
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.strokeStyle = 'rgba(245,166,35,0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(690, 105, 220, 310, 17);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#F5A623';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText('SENTENCE OUTPUT', 715, 145);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '13px Arial';
+        ctx.fillText('Recognized text', 715, 185);
+
+        ctx.fillStyle = 'rgba(245,166,35,0.12)';
+        ctx.beginPath();
+        ctx.roundRect(710, 205, 180, 75, 10);
+        ctx.fill();
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 21px Arial';
+        ctx.fillText('HELLO!', 745, 250);
+
+        ctx.fillStyle = '#67E8F9';
+        ctx.font = '12px Arial';
+        ctx.fillText('SMART FORMATTING', 715, 325);
+        ctx.fillText('OFFLINE TEXT TO SPEECH', 715, 350);
+
+        // Bottom status
+        ctx.fillStyle = 'rgba(8,20,29,0.9)';
+        ctx.strokeStyle = 'rgba(34,211,238,0.45)';
+        ctx.beginPath();
+        ctx.roundRect(300, 465, 360, 36, 10);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath(); ctx.arc(325, 483, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#CFFAFE';
+        ctx.font = 'bold 13px Arial';
+        ctx.fillText('HAND LANDMARK TRACKING ACTIVE', 342, 488);
+
       } else {
         // ------------------------------------------------------------------
         // 4. STUDENT MANAGEMENT SYSTEM

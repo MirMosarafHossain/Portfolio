@@ -99,7 +99,20 @@ const FLIP_INTERESTS = [
 
 const PROJECTS = [
   {
-    id: 'credid',
+    id: 'handsign-ai',
+    category: 'COMPUTER VISION / AI WEB APP',
+    title: 'HandSign AI — ASL Recognition System',
+    desc: 'A real-time American Sign Language (ASL A–Z) recognition system built with MediaPipe Hands, featuring dual-hand landmark tracking, motion-threshold detection, smart sentence formatting, offline text-to-speech (TTS), and a 24x24 confusion matrix error analyzer.',
+    tags: ['MediaPipe Hands', 'JavaScript', 'Tailwind CSS', 'Python', 'HTML5'],
+    highlights: [
+      'Real-time dual-hand landmark tracking with 0.01 motion threshold detection.',
+      'Smart sentence manager with auto-formatting and offline text-to-speech (TTS).',
+      'Built-in 24x24 confusion matrix CSV uploader for class-wise error analysis.'
+    ],
+    github: 'https://github.com/MirMosarafHossain/HandSign-AI-ASL-Recognition-System',
+    live: 'https://hand-sign-ai-asl-recognition-system.vercel.app'
+  },
+  {    id: 'credid',
     category: 'FULL-STACK / WEB APP',
     title: 'CredID — Smart Digital Career ID',
     desc: 'Interactive 3D flip Smart Digital Career ID card with a live scannable QR code for resumes, verified certificates, connected profiles, and one-click vCard downloads.',
@@ -113,7 +126,20 @@ const PROJECTS = [
     live: 'https://credid-eight.vercel.app/'
   },
   {
-    id: 'jarvis-ai',
+    id: 'phishguard-ai',
+    category: 'CYBERSECURITY / WEB APP',
+    title: 'PhishGuard AI — Phishing & QR Scam Detector',
+    desc: 'A multilingual browser-based security tool that analyzes suspicious messages using explainable keyword and URL-pattern heuristics, and locally decodes QR codes to help identify potential phishing and scam attempts.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'jsQR'],
+    highlights: [
+      'Analyzes suspicious SMS, WhatsApp, and email messages with an explainable heuristic risk score.',
+      'Supports English, Bengali, and Hindi, with QR image upload and local QR decoding.',
+      'Provides risk indicators, scan explanations, sample messages, and recent scan history.'
+    ],
+    github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
+    live: 'https://phishguard-ai-gilt.vercel.app/'
+  },
+  {    id: 'jarvis-ai',
     category: 'ARTIFICIAL INTELLIGENCE',
     title: 'JARVIS AI Assistant',
     desc: 'An intelligent personal assistant built with Python, Artificial Intelligence, and Natural Language Processing to automate user queries and daily desktop workflows.',
