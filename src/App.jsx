@@ -40,9 +40,9 @@ import { AlertCircle } from 'lucide-react';
 const PROFILE = {
   name: 'Mir Mosaraf Hossain',
   monogram: 'MH',
-  handle: '@EmonIslam05',
+  handle: '@MirMosarafHossain',
   email: 'EI4285719@gmail.com',
-  github: 'https://github.com/EmonIslam05',
+  github: 'https://github.com/MirMosarafHossain',
   linkedin: 'https://www.linkedin.com/in/mir-mosaraf-hossain-469910293/',
   credly: 'https://www.credly.com/users/emon-islam.154fb483',
   defaultPhoto: `${import.meta.env.BASE_URL}Photograph.webp`,
@@ -109,7 +109,7 @@ const PROJECTS = [
       'Automates everyday assistant interactions and information retrieval.',
       'Modular Python architecture designed for extensible AI capabilities.'
     ],
-    github: 'https://github.com/EmonIslam05'
+    github: 'https://github.com/MirMosarafHossain'
   },
   {
     id: 'cert-manager',
@@ -122,7 +122,7 @@ const PROJECTS = [
       'Structured SQL-backed organization for certificate records and IDs.',
       'Designed for fast lookup, filtering, and credential management.'
     ],
-    github: 'https://github.com/EmonIslam05'
+    github: 'https://github.com/MirMosarafHossain'
   },
   {
     id: 'eda-viz',
@@ -135,7 +135,7 @@ const PROJECTS = [
       'Visualizes key correlations, outliers, and feature distributions.',
       'Prepares clean feature insights for Machine Learning fundamentals.'
     ],
-    github: 'https://github.com/EmonIslam05'
+    github: 'https://github.com/MirMosarafHossain'
   },
   {
     id: 'student-mgmt',
@@ -148,7 +148,7 @@ const PROJECTS = [
       'Relational SQL data handling for organized academic records.',
       'Maintained with clean Git version control practices.'
     ],
-    github: 'https://github.com/EmonIslam05'
+    github: 'https://github.com/MirMosarafHossain'
   }
 ];
 
