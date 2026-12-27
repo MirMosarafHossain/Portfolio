@@ -99,6 +99,20 @@ const FLIP_INTERESTS = [
 
 const PROJECTS = [
   {
+    id: 'credid',
+    category: 'FULL-STACK / WEB APP',
+    title: 'CredID — Smart Digital Career ID',
+    desc: 'Interactive 3D flip Smart Digital Career ID card with a live scannable QR code for resumes, verified certificates, connected profiles, and one-click vCard downloads.',
+    tags: ['HTML', 'Tailwind CSS', 'JavaScript', 'QRCode.js'],
+    highlights: [
+      '3D flip card with full-bleed portrait photo and live QR code.',
+      'Connected accounts manager and verified certificates showcase.',
+      'One-click vCard (.vcf) contact download and privacy toggles.'
+    ],
+    github: 'https://github.com/MirMosarafHossain/CredID',
+    live: 'https://credid-eight.vercel.app/'
+  },
+  {
     id: 'jarvis-ai',
     category: 'ARTIFICIAL INTELLIGENCE',
     title: 'JARVIS AI Assistant',
