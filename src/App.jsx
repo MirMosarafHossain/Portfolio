@@ -112,6 +112,14 @@ const PROJECTS = [
     github: 'https://github.com/MirMosarafHossain/HandSign-AI-ASL-Recognition-System',
     live: 'https://hand-sign-ai-asl-recognition-system.vercel.app'
   },
+  {
+    id: 'phishguard-ai',
+    title: 'PhishGuard AI — Multi-Language Phishing & QR Scanner',
+    description: 'Multi-language phishing & QR scanner.',
+    github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
+    live: 'https://phishguard-ai-gilt.vercel.app/',
+    badge: 'PG',
+  },
 {
     id: 'credid',
     category: 'FULL-STACK / WEB APP',
