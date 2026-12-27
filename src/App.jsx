@@ -2556,7 +2556,8 @@ const handlePhotoUpload = (e) => {
                         </a>
               {project.live && (
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 px-3.5 py-1.5 text-sm font-medium text-amber-300 hover:bg-amber-400/10">
-                  Live Demo ?
+              <span>Live Demo</span>
+                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               )}
                       </div>
