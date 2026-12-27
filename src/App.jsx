@@ -2559,15 +2559,28 @@ const handlePhotoUpload = (e) => {
                         >
                           View Details →
                         </button>
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5A623] hover:bg-[#FFB84D] text-[#0A0806] transition-all"
-                        >
-                          <span>View on GitHub</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
+                                                <div className="flex items-center gap-2">
+                          {project.live && (
+                            <a
+                              href={project.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#F5A623]/40 bg-[#F5A623]/10 hover:bg-[#F5A623]/20 text-[#F5A623] transition-all"
+                            >
+                              <span>Live Demo</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5A623] hover:bg-[#FFB84D] text-[#0A0806] transition-all"
+                          >
+                            <span>View on GitHub</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3312,3 +3325,4 @@ const handlePhotoUpload = (e) => {
     </div>
   );
 }
+
