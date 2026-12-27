@@ -253,6 +253,7 @@ const DEV_APPROACH = [
 
 // Complete Verified Certificate Archive (All 92 supplied entries — including those without Credential IDs)
 const CERTIFICATES = [
+  { title: 'Node JS', issuer: 'Unstop', date: 'Dec 2026', id: '', group: 'Open University / Other' },
   { title: 'AI Fluency', issuer: 'The Open University', date: 'Dec 2026', id: 'AIFLUENCY', group: 'Open University / Other' },
   { title: 'AI DevOps Analyst', issuer: 'NASSCOM / Skill India Digital Hub', date: 'Aug 2026', id: '', group: 'NASSCOM / NSDC' },
   { title: 'AI - Data Engineering Analyst', issuer: 'NASSCOM / Skill India Digital Hub', date: 'Aug 2026', id: '', group: 'NASSCOM / NSDC' },
