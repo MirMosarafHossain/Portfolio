@@ -39,7 +39,7 @@ import { AlertCircle } from 'lucide-react';
 
 const PROFILE = {
   name: 'Mir Mosaraf Hossain',
-  monogram: 'MH',
+  monogram: 'MMH',
   handle: '@MirMosarafHossain',
   email: 'EI4285719@gmail.com',
   github: 'https://github.com/MirMosarafHossain',
@@ -1685,7 +1685,7 @@ const handlePhotoUpload = (e) => {
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#1A1510] to-[#0A0806]">
                           <div className="w-20 h-20 rounded-full border border-[#F5A623]/45 bg-[#F5A623]/10 flex items-center justify-center mb-2">
-                            <span className="text-3xl font-display font-bold text-[#F5A623]">MH</span>
+                            <span className="text-3xl font-display font-bold text-[#F5A623]">MMH</span>
                           </div>
                           <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#A39A8E]">
                             Mir Mosaraf
@@ -2040,7 +2040,7 @@ const handlePhotoUpload = (e) => {
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#1A1510] to-[#0A0806]">
-                            <span className="text-5xl font-display font-bold text-[#F5A623]">MH</span>
+                            <span className="text-5xl font-display font-bold text-[#F5A623]">MMH</span>
                             <span className="text-xs font-mono text-[#A39A8E] mt-2">Mir Mosaraf</span>
                           </div>
                         )}
