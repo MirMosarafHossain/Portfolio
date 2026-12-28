@@ -1008,8 +1008,9 @@ export function Project3DCanvas({ projectId }) {
         ctx.font = 'bold 13px Arial';
         ctx.fillText('HAND LANDMARK TRACKING ACTIVE', 342, 488);
 } else if (projectId === 'student-mgmt') {
+       } else if (projectId === 'student-mgmt') {
         // ------------------------------------------------------------------
-        // 4. STUDENT MANAGEMENT SYSTEM 
+        // 4. STUDENT MANAGEMENT SYSTEM — MODERN ACADEMIC CONSOLE (AUTO-FIT)
         // ------------------------------------------------------------------
         const bg = ctx.createRadialGradient(W * 0.5, H * 0.46, 20, W * 0.5, H * 0.5, W * 0.68);
         bg.addColorStop(0, '#111E2D');
@@ -1023,6 +1024,12 @@ export function Project3DCanvas({ projectId }) {
         for (let x = 0; x <= W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
         for (let y = 0; y <= H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
+        // Scale down slightly so top, bottom & pill fit 100% inside card frame
+        ctx.save();
+        ctx.translate(W / 2, H / 2 - 4);
+        ctx.scale(0.66, 0.66);
+        ctx.translate(-W / 2, -H / 2 - 12);
+
         const fx = 130, fy = 78, fw = 700, fh = 348;
         ctx.fillStyle = 'rgba(14, 20, 30, 0.95)';
         ctx.strokeStyle = 'rgba(245, 166, 35, 0.55)';
@@ -1034,7 +1041,7 @@ export function Project3DCanvas({ projectId }) {
           const col = i === 0 ? '#38BDF8' : i === 1 ? '#F5A623' : '#34D399';
           ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
           ctx.strokeStyle = col;
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 1.8;
           ctx.beginPath(); ctx.roundRect(fx + 32 + i * 190, fy + 26, 170, 38, 10); ctx.fill(); ctx.stroke();
           ctx.fillStyle = col;
           ctx.font = 'bold 12px Arial';
@@ -1043,7 +1050,8 @@ export function Project3DCanvas({ projectId }) {
 
         // Left circular GPA gauge
         ctx.fillStyle = 'rgba(10, 16, 25, 0.9)';
-        ctx.strokeStyle = 'rgba(255, 232, 194, 0.14)';
+        ctx.strokeStyle = 'rgba(255, 232, 194, 0.16)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.roundRect(fx + 32, fy + 90, 260, 224, 16); ctx.fill(); ctx.stroke();
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
         ctx.lineWidth = 14;
@@ -1062,7 +1070,8 @@ export function Project3DCanvas({ projectId }) {
 
         // Right animated bar chart
         ctx.fillStyle = 'rgba(10, 16, 25, 0.9)';
-        ctx.strokeStyle = 'rgba(255, 232, 194, 0.14)';
+        ctx.strokeStyle = 'rgba(255, 232, 194, 0.16)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.roundRect(fx + 320, fy + 90, 348, 224, 16); ctx.fill(); ctx.stroke();
         [78, 125, 104, 148, 132, 162].forEach((h, i) => {
           const bx = fx + 356 + i * 48;
@@ -1077,13 +1086,15 @@ export function Project3DCanvas({ projectId }) {
         // Bottom status pill
         ctx.fillStyle = 'rgba(8, 20, 29, 0.92)';
         ctx.strokeStyle = 'rgba(245, 166, 35, 0.5)';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.roundRect(295, 462, 370, 38, 12); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(295, 456, 370, 38, 12); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#34D399';
-        ctx.beginPath(); ctx.arc(321, 481, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(321, 475, 5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#FDE68A';
         ctx.font = 'bold 13px Arial';
-        ctx.fillText('ACADEMIC ANALYTICS CONSOLE', 338, 486);
+        ctx.fillText('ACADEMIC ANALYTICS CONSOLE', 338, 480);
+
+        ctx.restore();
       } else {
         // ------------------------------------------------------------------
         // 4. STUDENT MANAGEMENT SYSTEM
