@@ -605,7 +605,236 @@ export function Project3DCanvas({ projectId }) {
         ctx.fillStyle = '#CFFAFE';
         ctx.font = 'bold 14px Arial';
         ctx.fillText('SECURITY SCAN ACTIVE', 327, 481);
-      } else if (projectId === 'handsign-ai') {
+      
+        } else if (projectId === 'trial-room') {
+        // ------------------------------------------------------------------
+        // TRIAL ROOM — VIRTUAL TRY-ON & AI STYLIST 3D VISUAL
+        // ------------------------------------------------------------------
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 25, W * 0.5, H * 0.5, W * 0.68);
+        bg.addColorStop(0, '#1B1610');
+        bg.addColorStop(0.5, '#0B1219');
+        bg.addColorStop(1, '#05080D');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const pulse = 0.5 + Math.sin(time * 2.1) * 0.5;
+        const floatY = Math.sin(time * 1.4) * 6;
+
+        // Subtle perspective grid
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 48) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y <= H; y += 48) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Connecting energy beams
+        ctx.save();
+        ctx.strokeStyle = `rgba(34, 211, 238, ${0.35 + pulse * 0.4})`;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(285, 260); ctx.lineTo(368, 260 + Math.sin(time * 2) * 6);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(592, 260); ctx.lineTo(675, 260 + Math.cos(time * 2) * 6);
+        ctx.stroke();
+        ctx.restore();
+
+        // Left panel: Shopping Link Garment Extractor
+        ctx.save();
+        ctx.translate(175, 258 + floatY * 0.7);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-110, -135, 220, 270, 16);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#7DD3FC';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('LINK EXTRACTOR', -86, -100);
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.beginPath();
+        ctx.roundRect(-88, -80, 176, 30, 8);
+        ctx.fill();
+        ctx.fillStyle = '#BAE6FD';
+        ctx.font = '11px Arial';
+        ctx.fillText('https://shop.link/item', -74, -61);
+
+        // Stylized hanger + shirt wireframe
+        ctx.strokeStyle = '#F5A623';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(0, -18, 9, Math.PI, 0);
+        ctx.lineTo(0, -4);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.lineTo(-44, 18);
+        ctx.lineTo(-28, 36);
+        ctx.lineTo(-18, 28);
+        ctx.lineTo(-18, 78);
+        ctx.lineTo(18, 78);
+        ctx.lineTo(18, 28);
+        ctx.lineTo(28, 36);
+        ctx.lineTo(44, 18);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(245, 166, 35, 0.16)';
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '11px Arial';
+        ctx.fillText('AUTO FABRIC & PHOTO', -64, 110);
+        ctx.restore();
+
+        // Center holographic 3D Virtual Fitting Portal
+        ctx.save();
+        ctx.translate(480, 255 + Math.sin(time * 1.3) * 5);
+
+        // Volumetric portal aura
+        const aura = ctx.createRadialGradient(0, 0, 12, 0, 0, 165);
+        aura.addColorStop(0, 'rgba(245, 166, 35, 0.35)');
+        aura.addColorStop(0.55, 'rgba(34, 211, 238, 0.14)');
+        aura.addColorStop(1, 'rgba(5, 8, 13, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, 165, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rotating 3D orbital rings
+        ctx.save();
+        ctx.rotate(time * 0.45);
+        ctx.setLineDash([28, 14]);
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.72)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 128, 48, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.rotate(-time * 0.35 + 0.5);
+        ctx.setLineDash([18, 12]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 114, 72, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Smart mirror glass frame
+        const mirrorGrad = ctx.createLinearGradient(-88, -138, 88, 138);
+        mirrorGrad.addColorStop(0, 'rgba(255, 232, 194, 0.16)');
+        mirrorGrad.addColorStop(0.5, 'rgba(18, 22, 30, 0.9)');
+        mirrorGrad.addColorStop(1, 'rgba(34, 211, 238, 0.16)');
+        ctx.fillStyle = mirrorGrad;
+        ctx.strokeStyle = '#F5A623';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.roundRect(-88, -138, 176, 276, 24);
+        ctx.fill(); ctx.stroke();
+
+        // Stylized avatar silhouette inside mirror
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.25)';
+        ctx.strokeStyle = '#67E8F9';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -68, 24, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = 'rgba(245, 166, 35, 0.32)';
+        ctx.strokeStyle = '#FFB84D';
+        ctx.beginPath();
+        ctx.roundRect(-38, -32, 76, 98, 22);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.22)';
+        ctx.strokeStyle = '#67E8F9';
+        ctx.beginPath();
+        ctx.roundRect(-30, 68, 22, 48, 8);
+        ctx.roundRect(8, 68, 22, 48, 8);
+        ctx.fill(); ctx.stroke();
+
+        // Animated laser scan bar across mirror
+        const scanY = -124 + ((time * 95) % 248);
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.9)';
+        ctx.fillRect(-76, scanY, 152, 3);
+        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        // Right panel: Gemini Vision AI Stylist
+        ctx.save();
+        ctx.translate(785, 258 - floatY * 0.7);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-110, -135, 220, 270, 16);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#F5A623';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('AI STYLIST REVIEW', -86, -100);
+
+        ctx.fillStyle = 'rgba(245, 166, 35, 0.14)';
+        ctx.beginPath();
+        ctx.roundRect(-88, -80, 176, 32, 8);
+        ctx.fill();
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 12px Arial';
+        ctx.fillText('GEMINI VISION AI', -62, -60);
+
+        // Animated fit bars
+        const metrics = [
+          { label: 'VIBE', y: -14, pct: 0.86, col: '#F5A623' },
+          { label: 'QUALITY', y: 30, pct: 0.78, col: '#22D3EE' },
+          { label: 'COMFORT', y: 74, pct: 0.9, col: '#34D399' }
+        ];
+        metrics.forEach((m, i) => {
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '11px Arial';
+          ctx.fillText(m.label, -86, m.y - 8);
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.2)';
+          ctx.beginPath();
+          ctx.roundRect(-86, m.y, 172, 10, 5);
+          ctx.fill();
+          const w = 172 * (m.pct + Math.sin(time * 2 + i) * 0.04);
+          ctx.fillStyle = m.col;
+          ctx.beginPath();
+          ctx.roundRect(-86, m.y, w, 10, 5);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '11px Arial';
+        ctx.fillText('BEFORE / AFTER READY', -70, 112);
+        ctx.restore();
+
+        // Bottom status pill
+        ctx.fillStyle = 'rgba(8, 20, 29, 0.9)';
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(305, 458, 350, 38, 12);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath();
+        ctx.arc(330, 477, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 13px Arial';
+        ctx.fillText('LIVE VIRTUAL TRY-ON ACTIVE', 348, 482);
+        } else if (projectId === 'handsign-ai') {
         // HANDSIGN AI - ASL COMPUTER VISION VISUAL
         const bg = ctx.createRadialGradient(480, 260, 20, 480, 270, 650);
         bg.addColorStop(0, '#172B32');
