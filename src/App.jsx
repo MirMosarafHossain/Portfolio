@@ -99,6 +99,20 @@ const FLIP_INTERESTS = [
 
 const PROJECTS = [
   {
+    id: 'trial-room',
+    category: 'VIRTUAL TRY-ON / AI WEB APP',
+    title: 'Trial Room — AI Virtual Try-On Web App',
+    desc: 'A cross-platform virtual try-on and AI fit-recommendation web app that extracts garments from any shopping link (Myntra, Flipkart, Amazon, etc.) and generates AI try-on previews with Gemini Vision styling feedback.',
+    tags: ['HTML', 'Tailwind CSS', 'Python', 'FastAPI', 'Hugging Face', 'Gemini Vision', 'Supabase'],
+    highlights: [
+      'Extracts garment images and fabric details automatically from pasted shopping URLs.',
+      'Generates virtual try-on previews on the user photo with live Side-by-Side comparison and History.',
+      'Powered by Gemini Vision for instant AI styling reviews and fit recommendations.'
+    ],
+    github: 'https://github.com/MirMosarafHossain/trial-room',
+    live: 'https://trial-room-omega.vercel.app/'
+  },
+  {
     id: 'handsign-ai',
     category: 'COMPUTER VISION / AI WEB APP',
     title: 'HandSign AI — ASL Recognition System',
