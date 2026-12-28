@@ -1007,7 +1007,83 @@ export function Project3DCanvas({ projectId }) {
         ctx.fillStyle = '#CFFAFE';
         ctx.font = 'bold 13px Arial';
         ctx.fillText('HAND LANDMARK TRACKING ACTIVE', 342, 488);
+} else if (projectId === 'student-mgmt') {
+        // ------------------------------------------------------------------
+        // 4. STUDENT MANAGEMENT SYSTEM 
+        // ------------------------------------------------------------------
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.46, 20, W * 0.5, H * 0.5, W * 0.68);
+        bg.addColorStop(0, '#111E2D');
+        bg.addColorStop(0.5, '#080F18');
+        bg.addColorStop(1, '#04060A');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
 
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.07)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y <= H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        const fx = 130, fy = 78, fw = 700, fh = 348;
+        ctx.fillStyle = 'rgba(14, 20, 30, 0.95)';
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.55)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 22); ctx.fill(); ctx.stroke();
+
+        // Top tech status chips
+        ['C# BACKEND', 'SQL DATABASE', 'GIT SYNCED'].forEach((c, i) => {
+          const col = i === 0 ? '#38BDF8' : i === 1 ? '#F5A623' : '#34D399';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(fx + 32 + i * 190, fy + 26, 170, 38, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.font = 'bold 12px Arial';
+          ctx.fillText(c, fx + 62 + i * 190, fy + 50);
+        });
+
+        // Left circular GPA gauge
+        ctx.fillStyle = 'rgba(10, 16, 25, 0.9)';
+        ctx.strokeStyle = 'rgba(255, 232, 194, 0.14)';
+        ctx.beginPath(); ctx.roundRect(fx + 32, fy + 90, 260, 224, 16); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.arc(fx + 162, fy + 204, 68, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#F5A623';
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(fx + 162, fy + 204, 68, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.84 + Math.sin(time * 1.2) * 0.03)); ctx.stroke();
+        ctx.fillStyle = '#F7F4EF';
+        ctx.font = 'bold 26px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('8.14', fx + 162, fy + 208);
+        ctx.fillStyle = '#34D399';
+        ctx.font = 'bold 11px Arial';
+        ctx.fillText('AVG SGPA', fx + 162, fy + 232);
+        ctx.textAlign = 'left';
+
+        // Right animated bar chart
+        ctx.fillStyle = 'rgba(10, 16, 25, 0.9)';
+        ctx.strokeStyle = 'rgba(255, 232, 194, 0.14)';
+        ctx.beginPath(); ctx.roundRect(fx + 320, fy + 90, 348, 224, 16); ctx.fill(); ctx.stroke();
+        [78, 125, 104, 148, 132, 162].forEach((h, i) => {
+          const bx = fx + 356 + i * 48;
+          const ah = h + Math.sin(time * 2 + i) * 8;
+          const g = ctx.createLinearGradient(bx, fy + 290 - ah, bx, fy + 290);
+          g.addColorStop(0, i === 5 ? '#F5A623' : '#22D3EE');
+          g.addColorStop(1, 'rgba(15, 23, 42, 0.25)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.roundRect(bx, fy + 290 - ah, 28, ah, 7); ctx.fill();
+        });
+
+        // Bottom status pill
+        ctx.fillStyle = 'rgba(8, 20, 29, 0.92)';
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.5)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(295, 462, 370, 38, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath(); ctx.arc(321, 481, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 13px Arial';
+        ctx.fillText('ACADEMIC ANALYTICS CONSOLE', 338, 486);
       } else {
         // ------------------------------------------------------------------
         // 4. STUDENT MANAGEMENT SYSTEM
