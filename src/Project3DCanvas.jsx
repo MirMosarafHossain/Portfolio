@@ -16,6 +16,12 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export const PROJECTS_VISUAL_CONFIG = [
   {
+    id: 'trial-room',
+    category: 'VIRTUAL TRY-ON / AI WEB APP',
+    title: 'Trial Room — AI Virtual Try-On Web App',
+    image: '/projects/trial-room.webp'
+  },
+  {
     id: 'jarvis-ai',
     category: 'ARTIFICIAL INTELLIGENCE',
     title: 'JARVIS AI Assistant',
