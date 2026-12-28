@@ -1007,7 +1007,7 @@ export function Project3DCanvas({ projectId }) {
         ctx.fillStyle = '#CFFAFE';
         ctx.font = 'bold 13px Arial';
         ctx.fillText('HAND LANDMARK TRACKING ACTIVE', 342, 488);
-} else if (projectId === 'student-mgmt') {
+
        } else if (projectId === 'student-mgmt') {
         // ------------------------------------------------------------------
         // 4. STUDENT MANAGEMENT SYSTEM — MODERN ACADEMIC CONSOLE (AUTO-FIT)
