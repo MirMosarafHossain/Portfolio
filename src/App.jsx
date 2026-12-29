@@ -153,6 +153,27 @@ const PROJECTS = [
     github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
     live: 'https://phishguard-ai-gilt.vercel.app/'
   },
+  // ... existing code ...
+github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
+live: 'https://phishguard-ai-gilt.vercel.app/'
+},
+{
+id: 'scamshield-jobs',
+category: 'CYBERSECURITY / AI WEB APP',
+title: 'ScamShield Jobs — Job Scam & Offer Letter Analyzer',
+desc: 'An AI-powered job scam and fake offer-letter verification app featuring Tesseract.js OCR, PII auto-masking, risk-synced Three.js 3D shield visuals, and AI Copilot reply drafts.',
+tags: ['HTML', 'Tailwind CSS', 'Three.js', 'Tesseract.js', 'Gemini AI'],
+highlights: [
+'Hybrid risk scoring combining rule engine, ML probability, domain checks, and repeat-scam memory.',
+'Client-side OCR dropzone for PNG/JPG/WEBP/TXT/EML with PII auto-masking.',
+'Risk-synced 3D shield animation and AI Copilot reply suggestions.'
+],
+github: 'https://github.com/MirMosarafHossain/scamshield-jobs',
+live: 'https://scamshield-jobs-three.vercel.app/'
+},
+{
+id: 'jarvis-ai',
+// ... existing code ...
   {    id: 'jarvis-ai',
     category: 'ARTIFICIAL INTELLIGENCE',
     title: 'JARVIS AI Assistant',
