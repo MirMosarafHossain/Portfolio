@@ -153,10 +153,6 @@ const PROJECTS = [
     github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
     live: 'https://phishguard-ai-gilt.vercel.app/'
   },
-  // ... existing code ...
-github: 'https://github.com/MirMosarafHossain/PhishGuard-AI',
-live: 'https://phishguard-ai-gilt.vercel.app/'
-},
 {
 id: 'scamshield-jobs',
 category: 'CYBERSECURITY / AI WEB APP',
