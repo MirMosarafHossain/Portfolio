@@ -50,6 +50,197 @@ export const PROJECTS_VISUAL_CONFIG = [
     title: 'HandSign AI — ASL Recognition System',
     image: '/projects/handsign-ai.webp'
   },
+  // ... existing code ...
+  {    id: 'handsign-ai',
+    category: 'COMPUTER VISION / AI WEB APP',
+    title: 'HandSign AI — ASL Recognition System',
+    image: '/projects/handsign-ai.webp'
+  },
+  {
+    id: 'scamshield-jobs',
+    category: 'CYBERSECURITY / AI WEB APP',
+    title: 'ScamShield Jobs — Job Scam & Offer Letter Analyzer',
+    image: '/projects/scamshield-jobs.webp'
+  },
+  {    id: 'student-mgmt',
+    category: 'SOFTWARE ENGINEERING',
+// ... existing code ...
+        ctx.fillStyle = '#CFFAFE';
+        ctx.font = 'bold 13px Arial';
+        ctx.fillText('HAND LANDMARK TRACKING ACTIVE', 342, 488);
+
+      } else if (projectId === 'scamshield-jobs') {
+        // SCAMSHIELD JOBS - FINAL SELECTED 3-PANEL 3D VERIFICATION VISUAL
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.46, 25, W * 0.5, H * 0.5, W * 0.68);
+        bg.addColorStop(0, '#16202C');
+        bg.addColorStop(0.55, '#0B1219');
+        bg.addColorStop(1, '#05080D');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const pulse = 0.5 + Math.sin(time * 2.1) * 0.5;
+        const floatY = Math.sin(time * 1.4) * 5;
+
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 48) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y <= H; y += 48) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.strokeStyle = `rgba(56, 189, 248, ${0.35 + pulse * 0.4})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(285, 260); ctx.lineTo(375, 260);
+        ctx.moveTo(585, 260); ctx.lineTo(675, 260);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(175, 258 + floatY * 0.6);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-110, -135, 220, 270, 16);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#7DD3FC';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('OFFER & OCR SCAN', -86, -100);
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.beginPath();
+        ctx.roundRect(-88, -80, 176, 30, 8);
+        ctx.fill();
+        ctx.fillStyle = '#BAE6FD';
+        ctx.font = '11px Arial';
+        ctx.fillText('email / screenshot.png', -74, -61);
+
+        ctx.strokeStyle = '#F5A623';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(-38, -22, 76, 98, 10);
+        ctx.stroke();
+        ctx.strokeStyle = '#34D399';
+        ctx.beginPath();
+        ctx.arc(14, 34, 18, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(27, 47); ctx.lineTo(42, 62);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '11px Arial';
+        ctx.fillText('PII MASK + DOMAIN CHECK', -72, 110);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(480, 255 + floatY);
+        ctx.save();
+        ctx.rotate(time * 0.45);
+        ctx.setLineDash([24, 14]);
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.72)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 126, 52, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const mirrorGrad = ctx.createLinearGradient(-88, -138, 88, 138);
+        mirrorGrad.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+        mirrorGrad.addColorStop(0.5, 'rgba(18, 22, 30, 0.92)');
+        mirrorGrad.addColorStop(1, 'rgba(245, 166, 35, 0.16)');
+        ctx.fillStyle = mirrorGrad;
+        ctx.strokeStyle = '#F5A623';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.roundRect(-88, -138, 176, 276, 24);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.28)';
+        ctx.strokeStyle = '#67E8F9';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -76);
+        ctx.lineTo(54, -50);
+        ctx.lineTo(46, 16);
+        ctx.quadraticCurveTo(0, 82, 0, 82);
+        ctx.quadraticCurveTo(0, 82, -46, 16);
+        ctx.lineTo(-54, -50);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        const scanY = -120 + ((time * 92) % 240);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.85)';
+        ctx.fillRect(-74, scanY, 148, 3);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(785, 258 - floatY * 0.6);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-110, -135, 220, 270, 16);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#F5A623';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText('AI VERDICT ENGINE', -86, -100);
+
+        ctx.fillStyle = 'rgba(245, 166, 35, 0.14)';
+        ctx.beginPath();
+        ctx.roundRect(-88, -80, 176, 32, 8);
+        ctx.fill();
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 12px Arial';
+        ctx.fillText('GEMINI COPILOT', -56, -60);
+
+        // Final Selected Right Gauge: #6 Gold-to-Cyan Gradient Trust Arc
+        ctx.save();
+        ctx.translate(0, 26);
+        const r = 62;
+        const start = Math.PI * 0.85;
+        const end = Math.PI * 2.15;
+        const span = end - start;
+        const pct = 0.88 + Math.sin(time * 1.4) * 0.03;
+
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, start, end);
+        ctx.stroke();
+
+        const grad = ctx.createLinearGradient(-r, 0, r, 0);
+        grad.addColorStop(0, '#F5A623');
+        grad.addColorStop(0.5, '#34D399');
+        grad.addColorStop(1, '#22D3EE');
+        ctx.strokeStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, start, start + span * pct);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 24px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('91%', 0, 6);
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '10px Arial';
+        ctx.fillText('TRUST INDEX', 0, 26);
+        ctx.textAlign = 'left';
+        ctx.restore();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '11px Arial';
+        ctx.fillText('06 · GOLD-TO-CYAN ARC', -72, 112);
+        ctx.restore();
+      } else if (projectId === 'student-mgmt') {
+// ... existing code ...
   {    id: 'student-mgmt',
     category: 'SOFTWARE ENGINEERING',
     title: 'Student Management System',
